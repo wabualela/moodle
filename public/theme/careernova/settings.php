@@ -66,6 +66,35 @@ if ($ADMIN->fulltree) {
     $page = new admin_settingpage('theme_careernova_frontpage',
         get_string('frontpagesettings', 'theme_careernova'));
 
+    // Show or hide the marketing sections.
+    $name = 'theme_careernova/showfrontpagesections';
+    $title = get_string('showfrontpagesections', 'theme_careernova');
+    $description = get_string('showfrontpagesections_desc', 'theme_careernova');
+    $setting = new admin_setting_configcheckbox($name, $title, $description, 1);
+    $page->add($setting);
+
+    // Hero title.
+    $name = 'theme_careernova/herotitle';
+    $title = get_string('herotitle', 'theme_careernova');
+    $description = get_string('herotitle_desc', 'theme_careernova');
+    $setting = new admin_setting_configtext($name, $title, $description, '');
+    $page->add($setting);
+
+    // Hero subtitle.
+    $name = 'theme_careernova/herosubtitle';
+    $title = get_string('herosubtitle', 'theme_careernova');
+    $description = get_string('herosubtitle_desc', 'theme_careernova');
+    $setting = new admin_setting_configtextarea($name, $title, $description, '');
+    $page->add($setting);
+
+    // Number of featured courses.
+    $name = 'theme_careernova/showcasecourses';
+    $title = get_string('showcasecourses', 'theme_careernova');
+    $description = get_string('showcasecourses_desc', 'theme_careernova');
+    $setting = new admin_setting_configselect($name, $title, $description, 6,
+        [0 => get_string('none'), 3 => 3, 6 => 6, 9 => 9, 12 => 12]);
+    $page->add($setting);
+
     $settings->add($page);
 
     // Advanced SCSS settings tab.

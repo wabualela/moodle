@@ -75,6 +75,185 @@ body {
     }
 }
 
+// ── Gold accent button (one primary CTA per view) ───────────────────
+.cn-btn-accent {
+    @include button-variant(
+        $cn-gold-500,
+        $cn-gold-500,
+        $color: $cn-navy-900,
+        $hover-background: $cn-gold-600,
+        $hover-border: $cn-gold-600,
+        $hover-color: $cn-navy-900,
+        $active-background: $cn-gold-600,
+        $active-border: $cn-gold-600,
+        $active-color: $cn-navy-900
+    );
+    font-weight: 600;
+}
+
+// ── Front page marketing sections ───────────────────────────────────
+.cn-frontpage {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: map-get($spacers, 3) map-get($spacers, 3) 0;
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacers, 5);
+
+    .cn-hero {
+        background-color: $cn-navy-900;
+        border-radius: $border-radius-xl;
+        padding: clamp(3rem, 8vw, 5rem) map-get($spacers, 4);
+        text-align: center;
+    }
+
+    .cn-hero-title {
+        color: $white;
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        font-weight: 700;
+        margin-bottom: map-get($spacers, 3);
+    }
+
+    .cn-hero-subtitle {
+        color: $cn-navy-200;
+        font-size: $font-size-lg;
+        max-width: 40rem;
+        margin: 0 auto map-get($spacers, 4);
+    }
+
+    .cn-section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: map-get($spacers, 3);
+        margin-bottom: map-get($spacers, 3);
+    }
+
+    .cn-section-title {
+        margin-bottom: 0;
+    }
+
+    .cn-course-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+        gap: map-get($spacers, 4);
+    }
+
+    .cn-course-card {
+        text-decoration: none;
+        color: inherit;
+        overflow: hidden;
+        box-shadow: $box-shadow-sm;
+        transition: box-shadow var(--cn-duration-base) var(--cn-ease-out),
+            transform var(--cn-duration-base) var(--cn-ease-out);
+
+        &:hover,
+        &:focus {
+            box-shadow: $box-shadow;
+            text-decoration: none;
+        }
+    }
+
+    .cn-course-card-image,
+    .cn-course-card-monogram {
+        height: 8.5rem;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .cn-course-card-monogram {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: $cn-navy-800;
+        color: $cn-gold-400;
+        font-size: $h1-font-size;
+        font-weight: 700;
+    }
+
+    .cn-course-card-body {
+        display: flex;
+        flex-direction: column;
+        gap: map-get($spacers, 1);
+        padding: map-get($spacers, 4);
+    }
+
+    .cn-course-card-category {
+        color: $gray-600;
+        font-size: $font-size-sm;
+    }
+
+    .cn-course-card-title {
+        color: $cn-navy-800;
+        font-weight: 600;
+        font-size: $font-size-lg;
+    }
+
+    .cn-course-card-summary {
+        color: $gray-600;
+        font-size: $font-size-sm;
+    }
+
+    .cn-feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+        gap: map-get($spacers, 4);
+    }
+
+    .cn-feature {
+        align-items: flex-start;
+        gap: map-get($spacers, 2);
+        padding: map-get($spacers, 4);
+        box-shadow: $box-shadow-sm;
+    }
+
+    .cn-feature-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: $border-radius;
+        background-color: $cn-gold-100;
+        color: $cn-gold-800;
+        font-size: $font-size-lg;
+    }
+
+    .cn-feature-title {
+        color: $cn-navy-800;
+        font-weight: 600;
+    }
+
+    .cn-feature-text {
+        color: $gray-600;
+        font-size: $font-size-sm;
+    }
+
+    .cn-cta-band {
+        background-color: $cn-navy-800;
+        border-radius: $border-radius-xl;
+        padding: map-get($spacers, 5) map-get($spacers, 4);
+    }
+
+    .cn-cta-band-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: map-get($spacers, 4);
+    }
+
+    .cn-cta-band-title {
+        color: $white;
+        margin-bottom: map-get($spacers, 1);
+    }
+
+    .cn-cta-band-text {
+        color: $cn-navy-200;
+        margin-bottom: 0;
+    }
+}
+
 // ── Login brand panel ───────────────────────────────────────────────
 .cn-login-panel {
     display: flex;

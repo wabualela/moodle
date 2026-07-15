@@ -38,6 +38,17 @@ $THEME->scss = function($theme) {
 $THEME->prescsscallback = 'theme_careernova_get_pre_scss';
 $THEME->extrascsscallback = 'theme_careernova_get_extra_scss';
 
+// Front page uses the theme's own layout: the Boost drawers layout with
+// marketing sections injected. All other layouts inherit from Boost.
+$THEME->layouts = [
+    'frontpage' => [
+        'file' => 'frontpage.php',
+        'regions' => ['side-pre'],
+        'defaultregion' => 'side-pre',
+        'options' => ['nonavbar' => true],
+    ],
+];
+
 $THEME->enable_dock = false;
 $THEME->yuicssmodules = [];
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';

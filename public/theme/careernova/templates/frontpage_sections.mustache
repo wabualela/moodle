@@ -1,0 +1,111 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_careernova/frontpage_sections
+
+    Career Nova front page marketing sections: navy hero band, featured
+    course cards, USP strip and closing CTA band.
+
+    Example context (json):
+    {
+        "herotitle": "Learn. Achieve. Get certified.",
+        "herosubtitle": "Accredited online training.",
+        "ctaurl": "https://example.com/login/index.php",
+        "ctalabel": "Log in to start learning",
+        "hascourses": true,
+        "coursesheading": "Featured courses",
+        "allcoursesurl": "https://example.com/course/",
+        "allcourseslabel": "Browse all courses",
+        "courses": [
+            {
+                "url": "https://example.com/course/view.php?id=2",
+                "name": "Microsoft Excel — Professional",
+                "category": "Office & productivity",
+                "imageurl": "",
+                "monogram": "M",
+                "summary": "Master spreadsheets."
+            }
+        ],
+        "features": [
+            {"icon": "fa-certificate", "title": "Accredited certificates", "text": "Recognised by employers."}
+        ],
+        "ctabandtitle": "Ready to advance your career?",
+        "ctabandtext": "Join learners across Qatar and Sudan.",
+        "ctabandurl": "https://example.com/login/index.php",
+        "ctabandlabel": "Get started"
+    }
+}}
+<div class="cn-frontpage" data-region="careernova-frontpage-sections">
+    <section class="cn-hero" aria-labelledby="cn-hero-title">
+        <div class="cn-hero-inner">
+            <h1 id="cn-hero-title" class="cn-hero-title">{{herotitle}}</h1>
+            <p class="cn-hero-subtitle">{{herosubtitle}}</p>
+            <a class="btn cn-btn-accent btn-lg" href="{{ctaurl}}">{{ctalabel}}</a>
+        </div>
+    </section>
+
+    {{#hascourses}}
+        <section class="cn-courses" aria-labelledby="cn-courses-heading">
+            <div class="cn-section-head">
+                <h2 id="cn-courses-heading" class="cn-section-title">{{coursesheading}}</h2>
+                <a href="{{allcoursesurl}}" class="cn-section-link">{{allcourseslabel}}</a>
+            </div>
+            <div class="cn-course-grid">
+                {{#courses}}
+                    <a class="cn-course-card card" href="{{url}}">
+                        {{#imageurl}}
+                            <div class="cn-course-card-image" style="background-image: url('{{imageurl}}');" aria-hidden="true"></div>
+                        {{/imageurl}}
+                        {{^imageurl}}
+                            <div class="cn-course-card-monogram" aria-hidden="true">{{monogram}}</div>
+                        {{/imageurl}}
+                        <div class="cn-course-card-body">
+                            <span class="cn-course-card-category">{{category}}</span>
+                            <span class="cn-course-card-title">{{name}}</span>
+                            {{#summary}}
+                                <span class="cn-course-card-summary">{{summary}}</span>
+                            {{/summary}}
+                        </div>
+                    </a>
+                {{/courses}}
+            </div>
+        </section>
+    {{/hascourses}}
+
+    <section class="cn-features" aria-labelledby="cn-features-heading">
+        <h2 id="cn-features-heading" class="visually-hidden">{{featuresheading}}</h2>
+        <div class="cn-feature-grid">
+            {{#features}}
+                <div class="cn-feature card">
+                    <span class="cn-feature-icon" aria-hidden="true"><i class="fa {{icon}}"></i></span>
+                    <span class="cn-feature-title">{{title}}</span>
+                    <span class="cn-feature-text">{{text}}</span>
+                </div>
+            {{/features}}
+        </div>
+    </section>
+
+    <section class="cn-cta-band" aria-labelledby="cn-cta-title">
+        <div class="cn-cta-band-inner">
+            <div class="cn-cta-band-copy">
+                <h2 id="cn-cta-title" class="cn-cta-band-title">{{ctabandtitle}}</h2>
+                <p class="cn-cta-band-text">{{ctabandtext}}</p>
+            </div>
+            <a class="btn cn-btn-accent btn-lg" href="{{ctabandurl}}">{{ctabandlabel}}</a>
+        </div>
+    </section>
+</div>

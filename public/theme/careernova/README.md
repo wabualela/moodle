@@ -24,6 +24,9 @@ Site administration → Appearance → Themes → Career Nova settings:
 | Tab | Setting | Purpose |
 | --- | --- | --- |
 | General | Footer text | Optional text in the footer brand strip |
+| Front page | Show front page sections | Toggle hero/courses/features/CTA |
+| Front page | Hero title / Hero subtitle | Hero copy (defaults from language pack) |
+| Front page | Featured courses count | 0 (hide) / 3 / 6 / 9 / 12 |
 | Login page | Login background image | Brand panel image on the login page |
 | Login page | Login panel text | Welcome text in the login brand panel |
 | Advanced | Raw initial SCSS | SCSS injected before everything else |
@@ -46,6 +49,11 @@ Templates copied or overridden from core (recheck on every Moodle upgrade):
 - `templates/core/login_panel.mustache` — replaces the login brand panel
   content (core designed this template for theme overrides); delegates to
   the theme renderer and `login_panel_content.mustache`.
+- `templates/frontpage.mustache` + `layout/frontpage.php` — FULL COPIES of
+  `theme_boost/drawers.mustache` / `layout/drawers.php`, used on the front
+  page only. Justification: no hook exists to inject full-width marketing
+  sections inside `#page`. Diff against Boost's originals on every core
+  upgrade.
 
 ## Changelog
 

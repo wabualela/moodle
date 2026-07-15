@@ -25,6 +25,25 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['advancedsettings'] = 'Advanced';
+$string['allcourses'] = 'Browse all courses';
+$string['coursesheading'] = 'Featured courses';
+$string['ctabandtext'] = 'Join learners in Qatar, Sudan and beyond. Study at your own pace and earn accredited certificates.';
+$string['ctabandtitle'] = 'Ready to advance your career?';
+$string['feature1text'] = 'Earn certificates recognised by employers and institutions.';
+$string['feature1title'] = 'Accredited certificates';
+$string['feature2text'] = 'Learn from professional educators with real classroom experience.';
+$string['feature2title'] = 'Expert instructors';
+$string['feature3text'] = 'Courses work on any device, even on limited connections.';
+$string['feature3title'] = 'Learn anywhere';
+$string['featuresheading'] = 'Why learn with us';
+$string['herocta_guest'] = 'Log in to start learning';
+$string['herocta_loggedin'] = 'Continue learning';
+$string['herosubtitle'] = 'Hero subtitle';
+$string['herosubtitle_default'] = 'Accredited online training from professional educators — study anywhere, at your own pace.';
+$string['herosubtitle_desc'] = 'Supporting text shown under the hero title. Leave empty to use the default.';
+$string['herotitle'] = 'Hero title';
+$string['herotitle_default'] = 'Learn. Achieve. Get certified.';
+$string['herotitle_desc'] = 'Main heading of the front page hero section. Leave empty to use the default.';
 $string['choosereadme'] = 'Career Nova is a Boost child theme for the Career Nova e-learning institute, implementing the institute\'s navy and gold design system.';
 $string['configtitle'] = 'Career Nova';
 $string['footercopyright'] = '© {$a->year} {$a->sitename}. All rights reserved.';
@@ -47,3 +66,7 @@ $string['rawscss_desc'] = 'Use this field to provide SCSS or CSS code which will
 $string['rawscsspre'] = 'Raw initial SCSS';
 $string['rawscsspre_desc'] = 'In this field you can provide initialising SCSS code, it will be injected before everything else. Most of the time you will use this setting to define variables.';
 $string['region-side-pre'] = 'Right';
+$string['showcasecourses'] = 'Featured courses count';
+$string['showcasecourses_desc'] = 'Number of courses shown in the front page course showcase. Select "None" to hide the section.';
+$string['showfrontpagesections'] = 'Show front page sections';
+$string['showfrontpagesections_desc'] = 'Show the hero, featured courses, features and call-to-action sections on the front page.';
