@@ -55,6 +55,16 @@ Templates copied or overridden from core (recheck on every Moodle upgrade):
   sections inside `#page`. Diff against Boost's originals on every core
   upgrade.
 
+## Tests
+
+- PHPUnit: `vendor/bin/phpunit --testsuite theme_careernova_testsuite`
+  (requires `$CFG->phpunit_prefix`/`$CFG->phpunit_dataroot` and
+  `php public/admin/tool/phpunit/cli/init.php`).
+- Behat: `tests/behat/login.feature` — Behat is not configured on this
+  instance yet; add `$CFG->behat_*` config and init to run it.
+- Coding style (when moodle-cs is available):
+  `phpcs --standard=moodle public/theme/careernova`
+
 ## Changelog
 
 See `CHANGELOG.md`.
