@@ -43,6 +43,9 @@ Templates copied or overridden from core (recheck on every Moodle upgrade):
 - `templates/theme_boost/footer.mustache` — prepends the Career Nova brand
   strip, then includes the original via `{{> theme_boost/footer! }}` (no
   copied markup; only breaks if Boost renames/moves its footer template).
+- `templates/core/login_panel.mustache` — replaces the login brand panel
+  content (core designed this template for theme overrides); delegates to
+  the theme renderer and `login_panel_content.mustache`.
 
 ## Changelog
 

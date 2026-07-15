@@ -56,4 +56,33 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
         return $this->render_from_template('theme_careernova/footer_brand', $context);
     }
+
+    /**
+     * Renders the Career Nova login brand panel.
+     *
+     * Panel text priority: theme setting, then site auth instructions,
+     * then the theme's default welcome copy.
+     *
+     * @return string HTML for the login panel content.
+     */
+    public function careernova_login_panel(): string {
+        global $CFG, $SITE;
+
+        $theme = $this->page->theme;
+        $paneltext = get_config('theme_careernova', 'loginpaneltext');
+        if (empty($paneltext) && !empty($CFG->auth_instructions)) {
+            $paneltext = $CFG->auth_instructions;
+        }
+
+        $context = [
+            'logourl' => (string) $theme->image_url('logo', 'theme_careernova'),
+            'sitename' => format_string($SITE->fullname, true, ['context' => \context_system::instance()]),
+            'welcometitle' => get_string('loginwelcometitle', 'theme_careernova'),
+            'hasdefaultcopy' => empty($paneltext),
+            'welcomedescription' => get_string('loginwelcomedescription', 'theme_careernova'),
+            'paneltext' => $paneltext ? format_text($paneltext, FORMAT_HTML, ['noclean' => false]) : '',
+        ];
+
+        return $this->render_from_template('theme_careernova/login_panel_content', $context);
+    }
 }

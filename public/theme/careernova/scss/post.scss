@@ -75,6 +75,55 @@ body {
     }
 }
 
+// ── Login brand panel ───────────────────────────────────────────────
+.cn-login-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: map-get($spacers, 2);
+    // Flat navy band carries the copy directly — no translucent box.
+    background-color: transparent;
+
+    // The logo mark is navy-heavy; a white chip keeps it legible on the
+    // dark navy band.
+    .cn-login-panel-logo {
+        height: 96px;
+        width: 96px;
+        padding: map-get($spacers, 2);
+        background-color: $white;
+        border-radius: $border-radius-xl;
+        margin-bottom: map-get($spacers, 2);
+    }
+
+    .cn-login-panel-sitename {
+        color: $cn-gold-400;
+        font-weight: 500;
+    }
+
+    .cn-login-panel-title {
+        color: $white;
+        margin-bottom: map-get($spacers, 2);
+    }
+
+    .cn-login-panel-description,
+    .cn-login-panel-text {
+        color: $cn-navy-200;
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: $cn-gold-400;
+
+            &:hover,
+            &:focus {
+                color: $cn-gold-300;
+            }
+        }
+    }
+}
+
 // ── Footer brand strip: dark navy band, gold-accented identity ──────
 .cn-footer-brand {
     background-color: $cn-navy-900;

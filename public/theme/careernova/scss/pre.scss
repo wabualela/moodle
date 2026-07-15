@@ -113,3 +113,7 @@ $input-btn-focus-width: 3px;
 
 // ── Moodle / Boost specifics ────────────────────────────────────────
 $navbar-height: 64px; // Design token --topbar-height.
+
+// Login brand panel: flat dark navy band (design: no photography-heavy
+// layouts; imagery only when an admin uploads a background).
+$login-layout-left-bg: $cn-navy-950;

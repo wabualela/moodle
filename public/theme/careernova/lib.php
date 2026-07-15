@@ -68,11 +68,19 @@ function theme_careernova_get_pre_scss($theme) {
 function theme_careernova_get_extra_scss($theme) {
     $scss = '';
 
-    // Login page background image from the theme settings.
+    // Boost's parent callback always runs first and applies its default AI
+    // login image + watermark; reset both (design: flat navy panel unless
+    // an admin uploads an image).
+    $scss .= 'body.pagelayout-login #page .login-layout-left { background-image: none; }';
+    $scss .= 'body.pagelayout-login #page .login-layout-left::after { content: none; }';
+
+    // Login page background image from the theme settings, behind a navy
+    // scrim so the panel copy stays readable (AA) on any image.
     $loginbackgroundimageurl = $theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage');
     if (!empty($loginbackgroundimageurl)) {
         $scss .= 'body.pagelayout-login #page .login-layout-left { ';
-        $scss .= "background-image: url('$loginbackgroundimageurl'); ";
+        $scss .= 'background-image: linear-gradient(rgba(14, 29, 48, 0.72), rgba(14, 29, 48, 0.72)), ';
+        $scss .= "url('$loginbackgroundimageurl'); ";
         $scss .= 'background-size: cover; background-position: center;';
         $scss .= ' }';
     }
