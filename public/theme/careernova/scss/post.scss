@@ -14,5 +14,42 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 // Theme Career Nova — post.scss
-// Component-level SCSS rules that build on the compiled Boost preset
-// (Phase 3+). Intentionally empty in Phase 1 (Boost baseline).
+// Component rules layered on top of the compiled Boost preset.
+
+// ── Design tokens as CSS custom properties ──────────────────────────
+// Exposed for later phases and for admin raw-SCSS tweaks.
+:root {
+    --cn-brand: #{$cn-navy-700};
+    --cn-brand-strong: #{$cn-navy-800};
+    --cn-brand-subtle: #{$cn-navy-50};
+    --cn-brand-deep: #{$cn-navy-900};
+    --cn-accent: #{$cn-gold-500};
+    --cn-accent-strong: #{$cn-gold-600};
+    --cn-accent-subtle: #{$cn-gold-100};
+    --cn-surface-page: #{$gray-100};
+    --cn-surface-sunken: #{$gray-200};
+    --cn-text-heading: #{$cn-navy-800};
+    --cn-text-muted: #{$gray-600};
+    --cn-shadow-gold: 0 4px 16px rgba(217, 168, 46, 0.28);
+    --cn-progress-track: #{$gray-300};
+    --cn-progress-fill: #{$cn-gold-500};
+    --cn-progress-complete: #248053;
+    --cn-duration-fast: 120ms;
+    --cn-duration-base: 200ms;
+    --cn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// ── Base refinements ────────────────────────────────────────────────
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+// Progress bars carry the gold achievement fill on a neutral track.
+.progress {
+    background-color: var(--cn-progress-track);
+
+    .progress-bar {
+        background-color: var(--cn-progress-fill);
+        color: #{$cn-navy-900};
+    }
+}

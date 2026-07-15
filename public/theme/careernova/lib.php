@@ -34,11 +34,12 @@
 function theme_careernova_get_main_scss_content($theme) {
     global $CFG;
 
+    $fonts = file_get_contents(__DIR__ . '/scss/fonts.scss');
     $pre = file_get_contents(__DIR__ . '/scss/pre.scss');
     $preset = file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss');
     $post = file_get_contents(__DIR__ . '/scss/post.scss');
 
-    return $pre . "\n" . $preset . "\n" . $post;
+    return $fonts . "\n" . $pre . "\n" . $preset . "\n" . $post;
 }
 
 /**
