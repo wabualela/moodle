@@ -254,6 +254,111 @@ body {
     }
 }
 
+// ── Course index drawer: navy sidebar per design shell ──────────────
+// Re-skin only — structure, toggles and JS behaviour are untouched.
+.drawer.drawer-left {
+    background-color: $cn-navy-900;
+    scrollbar-color: $cn-navy-600 $cn-navy-900;
+
+    .drawerheader {
+        background-color: $cn-navy-900;
+
+        .btn {
+            color: $cn-navy-200;
+
+            &:hover,
+            &:focus {
+                color: $white;
+            }
+        }
+    }
+
+    .drawerheadercontent {
+        color: $cn-navy-200;
+    }
+
+    // Section titles read stronger than activity links on the dark band.
+    .courseindex-section-title .courseindex-link {
+        color: $white;
+    }
+
+    // Long section names must wrap, never overflow.
+    .courseindex-link {
+        overflow-wrap: anywhere;
+    }
+
+    // Item hover surface on the dark band (link colors come from the
+    // Boost $courseindex-* variables set in pre.scss).
+    .courseindex-item:hover,
+    .courseindex-item:focus-within {
+        background-color: $cn-navy-800;
+    }
+}
+
+// ── Dashboard & course overview cards ───────────────────────────────
+.block_myoverview,
+.block_recentlyaccessedcourses {
+    .card.dashboard-card {
+        border: $border-width solid $gray-300;
+        box-shadow: $box-shadow-sm;
+        transition: box-shadow var(--cn-duration-base) var(--cn-ease-out);
+
+        &:hover,
+        &:focus-within {
+            box-shadow: $box-shadow;
+        }
+    }
+
+    .progress-text {
+        color: $gray-600;
+    }
+}
+
+// Dashboard blocks read as cards on the page surface.
+#block-region-content .block.card,
+[data-region="blocks-column"] .block.card {
+    border: $border-width solid $gray-300;
+    box-shadow: $box-shadow-sm;
+}
+
+// ── Course page: sections & activities ──────────────────────────────
+.course-content {
+    // Section names can be very long — wrap, never break layout.
+    .sectionname {
+        overflow-wrap: anywhere;
+    }
+
+    .course-section {
+        border: $border-width solid $gray-300;
+        border-radius: $border-radius-lg;
+        background-color: $white;
+        margin-bottom: map-get($spacers, 3);
+        padding: map-get($spacers, 3) map-get($spacers, 4);
+    }
+
+    .activity-item {
+        border-radius: $border-radius;
+        transition: background-color var(--cn-duration-fast) var(--cn-ease-out);
+
+        &:hover {
+            background-color: $cn-navy-50;
+        }
+    }
+}
+
+// Secondary navigation: gold indicator matches the primary navbar.
+.secondary-navigation .nav-tabs .nav-link {
+    &:hover,
+    &:focus {
+        color: $cn-navy-800;
+    }
+
+    &.active {
+        color: $cn-navy-800;
+        border-bottom-color: $cn-gold-500;
+    }
+}
+
 // ── Login brand panel ───────────────────────────────────────────────
 .cn-login-panel {
     display: flex;

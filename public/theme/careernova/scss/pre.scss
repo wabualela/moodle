@@ -117,3 +117,14 @@ $navbar-height: 64px; // Design token --topbar-height.
 // Login brand panel: flat dark navy band (design: no photography-heavy
 // layouts; imagery only when an admin uploads a background).
 $login-layout-left-bg: $cn-navy-950;
+
+// Course index drawer: navy sidebar per design shell. Boost exposes these
+// variables; the drawer container background is set in post.scss.
+$courseindex-link-color: $cn-navy-200;
+$courseindex-link-hover-color: $white;
+$courseindex-link-dimmed-color: $cn-navy-400;
+$courseindex-link-color-selected: $cn-gold-300;
+$courseindex-item-active-bg: $cn-navy-800;
+$courseindex-item-active-border: $cn-navy-700;
+$courseindex-item-page-bg: $cn-navy-700;
+$courseindex-item-current: $cn-gold-500;
