@@ -32,6 +32,13 @@ if ($ADMIN->fulltree) {
     $page = new admin_settingpage('theme_careernova_general',
         get_string('generalsettings', 'theme_careernova'));
 
+    // Footer text shown in the brand strip.
+    $name = 'theme_careernova/footertext';
+    $title = get_string('footertext', 'theme_careernova');
+    $description = get_string('footertext_desc', 'theme_careernova');
+    $setting = new admin_setting_confightmleditor($name, $title, $description, '');
+    $page->add($setting);
+
     $settings->add($page);
 
     // Login page settings tab.

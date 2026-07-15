@@ -44,6 +44,102 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+// ── Navbar (topbar): white, 1px border, calm — per design shell ─────
+.navbar.fixed-top {
+    box-shadow: none;
+    border-bottom: $border-width solid $gray-300;
+
+    .navbar-brand {
+        color: $cn-navy-800;
+        font-weight: 600;
+
+        .logo {
+            max-height: calc(#{$navbar-height} - 24px);
+        }
+    }
+
+    // Primary navigation: muted default, navy active with gold indicator.
+    .primary-navigation .nav-link {
+        color: $gray-700;
+        font-weight: 500;
+
+        &:hover,
+        &:focus {
+            color: $cn-navy-800;
+        }
+
+        &.active {
+            color: $cn-navy-800;
+            border-bottom-color: $cn-gold-500;
+        }
+    }
+}
+
+// ── Footer brand strip: dark navy band, gold-accented identity ──────
+.cn-footer-brand {
+    background-color: $cn-navy-900;
+    color: $cn-navy-200;
+
+    .cn-footer-brand-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: map-get($spacers, 3) map-get($spacers, 5);
+        padding-top: map-get($spacers, 4);
+        padding-bottom: map-get($spacers, 4);
+    }
+
+    .cn-footer-brand-identity {
+        display: flex;
+        align-items: center;
+        gap: map-get($spacers, 3);
+    }
+
+    .cn-footer-brand-logo {
+        height: 40px;
+        width: auto;
+    }
+
+    .cn-footer-brand-names {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cn-footer-brand-sitename {
+        color: $white;
+        font-weight: 600;
+    }
+
+    .cn-footer-brand-tagline {
+        color: $cn-navy-300;
+        font-size: $font-size-sm;
+    }
+
+    .cn-footer-brand-text {
+        flex: 1 1 22rem;
+        font-size: $font-size-sm;
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: $cn-gold-400;
+
+            &:hover,
+            &:focus {
+                color: $cn-gold-300;
+            }
+        }
+    }
+
+    .cn-footer-brand-copyright {
+        margin-inline-start: auto;
+        color: $cn-navy-300;
+        font-size: $font-size-sm;
+    }
+}
+
 // Progress bars carry the gold achievement fill on a neutral track.
 .progress {
     background-color: var(--cn-progress-track);

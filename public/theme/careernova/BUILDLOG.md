@@ -6,6 +6,7 @@
 | 1 — Skeleton | 2026-07-15 | PASS | Installed via CLI upgrade, activated, caches purged. QA: php -l clean on all files; login + front page render with DEBUG_DEVELOPER on and zero warnings/notices; styles.php?theme=careernova compiles (HTTP 200). Boost-identical baseline confirmed. |
 
 | 2 — Design tokens → SCSS | 2026-07-15 | PASS | Palette/typography/radii/shadows/focus mapped to Bootstrap 5 vars in pre.scss; 23 woff2 fonts self-hosted in fonts/ with unicode-range subsets; CSS custom props exposed in post.scss. QA: build_theme_css 0 warnings (fixed $black override that broke color-contrast AA fallback); 14/14 token contrast pairs AA PASS; login + dashboard render on-brand with zero debug output. |
+| 3 — Header, navbar, footer | 2026-07-15 | PASS | Navbar: 64px, white with 1px border, gold active-tab indicator, site logos installed via core_admin file areas (no template change). Footer: brand strip via renderer method + own template; Boost footer included unmodified with 5.2 override-skip `{{> theme_boost/footer! }}`. QA: lint clean, 0 build warnings, login/dashboard/admin pages zero debug output, user menu + notifications + edit toggle intact. |
 
 ## Open issues
 

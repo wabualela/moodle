@@ -23,6 +23,7 @@ Site administration → Appearance → Themes → Career Nova settings:
 
 | Tab | Setting | Purpose |
 | --- | --- | --- |
+| General | Footer text | Optional text in the footer brand strip |
 | Login page | Login background image | Brand panel image on the login page |
 | Login page | Login panel text | Welcome text in the login brand panel |
 | Advanced | Raw initial SCSS | SCSS injected before everything else |
@@ -39,7 +40,9 @@ To update tokens, edit `scss/pre.scss` and purge caches.
 
 Templates copied or overridden from core (recheck on every Moodle upgrade):
 
-- (none yet)
+- `templates/theme_boost/footer.mustache` — prepends the Career Nova brand
+  strip, then includes the original via `{{> theme_boost/footer! }}` (no
+  copied markup; only breaks if Boost renames/moves its footer template).
 
 ## Changelog
 
